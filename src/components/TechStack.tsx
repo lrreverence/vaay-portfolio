@@ -109,6 +109,11 @@ const techStack: TechItem[] = [
     icon: "/tech/shopify.svg",
   },
   {
+    name: "Wix",
+    icon: "/tech/wix.svg",
+    lightIcon: "/tech/wixlight.svg",
+  },
+  {
     name: "Zapier",
     icon: "/tech/zapier.svg",
   },
