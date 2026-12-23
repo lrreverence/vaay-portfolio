@@ -50,18 +50,19 @@ When users ask about Caesar's work experience, projects, skills, or education, p
       apiKey: process.env.OPENAI_API_KEY,
     });
 
-    const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+    const request = {
+      model: "gpt-5.6-luna",
+      reasoning_effort: "none" as const,
       messages: [
         {
-          role: "system",
+          role: "system" as const,
           content: systemPrompt
         },
         ...messages
       ],
-      temperature: 0.7,
-      max_tokens: 1500,
-    });
+      max_completion_tokens: 1500,
+    };
+    const completion = await openai.chat.completions.create(request);
 
     const response = completion.choices[0]?.message?.content || 'Sorry, I could not generate a response.';
     
